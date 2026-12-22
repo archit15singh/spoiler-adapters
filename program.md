@@ -15,3 +15,7 @@ Increasing from one to three trainable blocks gained 0.02951 ROC-AUC, while wide
 ## Wave 4
 
 Tuning six blocks with frozen input embeddings reached 0.77748 compared with 0.77744 for full tuning. This retained AUC within 0.002 while removing more than half the trainable parameters. Split the six-block recipe by component. Update either the attention sublayers or the feed-forward sublayers including their corresponding normalization layers. Both retain the head. Stop at 12 variants.
+
+## Search closed
+
+Attention alone reached 0.76959 and feed-forward alone 0.77455. The 12-variant budget is exhausted. Freeze last6 on search AUC for replication. Treat its 0.00004 advantage over full tuning as negligible. The reason to consider this recipe is the reduction in trainable parameters.
