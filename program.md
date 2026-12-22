@@ -11,3 +11,7 @@ Rank-8 LoRA reached 0.75767 versus 0.74236 for last-block tuning and 0.77744 for
 ## Wave 3
 
 Increasing from one to three trainable blocks gained 0.02951 ROC-AUC, while widening LoRA gained 0.00561 over query/value rank 8. NF4 was 0.00219 below rank 8 and allocated 117 MiB more at peak. Continue from the stronger three-block parent and test four blocks, five blocks, then all six with the embedding tables still frozen. The hypothesis is that the embedding tables can remain fixed with little loss. Stop for four consecutive misses including the NF4 comparison, or at 12 variants.
+
+## Wave 4
+
+Tuning six blocks with frozen input embeddings reached 0.77748 compared with 0.77744 for full tuning. This retained AUC within 0.002 while removing more than half the trainable parameters. Split the six-block recipe by component. Update either the attention sublayers or the feed-forward sublayers including their corresponding normalization layers. Both retain the head. Stop at 12 variants.
