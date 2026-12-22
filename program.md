@@ -7,3 +7,7 @@ Follow the [fixed study protocol](https://github.com/archit15singh/goodreads-aut
 ## Wave 2
 
 Rank-8 LoRA reached 0.75767 versus 0.74236 for last-block tuning and 0.77744 for full tuning. Test four changes. Increase rank to 32 or expand rank 8 from query/value to query/key/value/output. Compare training the final three blocks against the final block. For a direct low-precision comparison replace the 36 frozen encoder linear weights with double-quantized NF4 via bitsandbytes 0.49.2 before applying the original rank-8 query/value recipe. Retain embedding and normalization precision, FP16 autocast and matched adapter initialization. Report failures and actual peak allocation. This measures quantized linear weights, not a four-bit checkpoint for every tensor.
+
+## Wave 3
+
+Increasing from one to three trainable blocks gained 0.02951 ROC-AUC, while widening LoRA gained 0.00561 over query/value rank 8. NF4 was 0.00219 below rank 8 and allocated 117 MiB more at peak. Continue from the stronger three-block parent and test four blocks, five blocks, then all six with the embedding tables still frozen. The hypothesis is that the embedding tables can remain fixed with little loss. Stop for four consecutive misses including the NF4 comparison, or at 12 variants.

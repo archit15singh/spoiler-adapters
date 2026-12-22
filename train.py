@@ -1,6 +1,6 @@
 """Hold input and loss fixed while changing trainable weights."""
 from torch import nn
-IDS = ['frozen','last','rank8','rank32','wide','nf4','last3']
+IDS = ['frozen','last','rank8','rank32','wide','nf4','last3','last4','last5','last6']
 
 
 class Update(nn.Module):
@@ -32,8 +32,8 @@ def quantize(model):
 
 def adapt(model, variant):
     model.requires_grad_(False)
-    if variant in ('last','last3'):
-        depth = 3 if variant=='last3' else 1
+    if variant.startswith('last'):
+        depth = int(variant[4:] or 1)
         for block in model.encoder.layer[-depth:]:
             block.requires_grad_(True)
     elif variant != 'frozen':
@@ -54,4 +54,4 @@ def adapt(model, variant):
 
 
 def lr(variant):
-    return 3e-5 if variant in ('last','last3','frozen') else 3e-4
+    return 3e-5 if variant.startswith('last') or variant == 'frozen' else 3e-4
